@@ -135,3 +135,10 @@ def get_pool():
     if _pool is None:
         raise MySQLUnavailable("MySQL 连接池尚未初始化")
     return _pool
+
+
+def ping():
+    """模块级健康检查，与 redis_client.ping() 对称，供服务层调用。"""
+    if _pool is None:
+        return False
+    return _pool.ping()

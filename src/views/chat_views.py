@@ -15,7 +15,13 @@ from functools import wraps
 from flask import Blueprint, jsonify, redirect, render_template, request, url_for
 
 from config import config
-from services import archiver, auth_service, history_service, message_service, presence_service
+from services import (
+    auth_service,
+    health_service,
+    history_service,
+    message_service,
+    presence_service,
+)
 from views.auth_views import COOKIE_NAME, current_nickname
 
 bp = Blueprint("chat", __name__)
@@ -155,16 +161,8 @@ def api_online():
 
 @bp.route("/api/health", methods=["GET"])
 def api_health():
-    """环境自检，不需要登录，方便答辩时现场演示。"""
-    from store import mysql_pool, redis_client
+    """环境自检，不需要登录，方便答辩时现场演示。
 
-    mysql_ok = mysql_pool.get_pool().ping() if mysql_pool._pool else False
-    redis_ok = redis_client.ping()
-    return jsonify({
-        "ok": bool(mysql_ok and redis_ok),
-        "mysql": mysql_ok,
-        "redis": redis_ok,
-        "archive_pending": archiver.pending_length(),
-        "hot_window_len": message_service.hot_window_length() if redis_ok else -1,
-        "config": config.as_public_dict(),
-    })
+    视图层只做序列化，探测逻辑在 services/health_service.py（硬性约束 A1）。
+    """
+    return jsonify(health_service.check())
