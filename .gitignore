@@ -1,0 +1,56 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ===== 虚拟环境（不得提交）=====
+venv/
+.venv/
+env/
+ENV/
+.pipenv/
+pip-wheel-metadata/
+
+# ===== 敏感信息（不得提交真实口令与密钥）=====
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# ===== 日志（不得提交）=====
+*.log
+logs/
+*.log.*
+
+# ===== Redis 持久化文件与导出的数据文件（不得提交）=====
+*.rdb
+*.aof
+dump.rdb
+appendonly.aof
+appendonlydir/
+redis-data/
+*.csv
+*.tsv
+exports/
+backup/
+*.sql.gz
+
+# ===== 测试与临时产物 =====
+.pytest_cache/
+.coverage
+htmlcov/
+*.tmp
+.DS_Store
+Thumbs.db
+
+# ===== IDE / 编辑器 =====
+.idea/
+.vscode/
+*.swp
