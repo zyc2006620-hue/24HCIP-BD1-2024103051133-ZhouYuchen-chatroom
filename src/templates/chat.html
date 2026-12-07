@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>聊天室 · {{ nickname }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="page-chat"
+      data-nickname="{{ nickname }}"
+      data-max-len="{{ message_max_len }}"
+      data-hot-size="{{ hot_window_size }}">
+
+  <header class="topbar">
+    <div class="brand">内部聊天室</div>
+    <div class="who">
+      当前身份：<strong>{{ nickname }}</strong>
+      <span class="badge" id="online-count">在线 0 人</span>
+    </div>
+    <a class="logout" href="{{ url_for('auth.logout') }}">退出</a>
+  </header>
+
+  <div class="banner" id="banner" hidden></div>
+
+  <main class="layout">
+    <!-- 消息区 -->
+    <section class="chat-panel">
+      <div class="panel-head">
+        <button type="button" id="btn-history" class="ghost">加载更早消息</button>
+        <span class="hint" id="history-hint"></span>
+      </div>
+
+      <div class="messages" id="messages">
+        <div class="empty" id="messages-empty">还没有消息，说点什么吧。</div>
+      </div>
+
+      <form class="composer" id="composer">
+        <textarea id="content" rows="2" maxlength="{{ message_max_len }}"
+                  placeholder="输入消息，Enter 发送，Shift+Enter 换行"></textarea>
+        <div class="composer-side">
+          <span class="counter"><span id="len">0</span>/{{ message_max_len }}</span>
+          <button type="submit" id="btn-send">发送</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 在线列表 -->
+    <aside class="side-panel">
+      <h2>在线用户 <span id="online-num" class="pill">0</span></h2>
+      <ul id="online-list" class="online-list"></ul>
+      <div class="side-foot">
+        <div class="kv"><span>热窗口</span><b id="window-len">0</b>/<span>{{ hot_window_size }}</span></div>
+        <div class="kv"><span>限流窗口</span><b>{{ flood_window }}</b> 秒</div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="{{ url_for('static', filename='chat.js') }}"></script>
+</body>
+</html>
