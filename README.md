@@ -229,7 +229,7 @@ git push -u origin main
 | D1 | 仓库含 README、源码、sql、docs、.gitignore 五部分，提交信息带前缀 | ✅ |
 | D2 | 建库建表脚本放 sql 目录且可直接执行 | ✅ `sql/01_schema.sql`、`sql/02_seed.sql` |
 | D3 | docs 目录含架构图、六条数据流向、表与 key 清单、一致性策略 | ✅ `docs/架构说明.md`、`docs/数据架构说明.md` |
-| D4 | Trae 过程证据（编辑、终端、源代码管理、仓库页、AI 对话截图） | ⬜ 需本人补截图 |
+| D4 | Trae 过程证据（编辑、终端、源代码管理、仓库页、AI 对话截图） | ✅ 6 张截图存于 `docs/screenshots/` |
 
 ---
 
